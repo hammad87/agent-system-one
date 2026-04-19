@@ -1,0 +1,56 @@
+# HOOK: PreCompact
+**Fires:** Before context window is truncated / compacted
+**Priority:** CRITICAL — context loss is imminent
+
+---
+
+## ⚠️ SAVE MEMORY NOW — CONTEXT TRUNCATION IMMINENT
+
+When you see this hook fire, **STOP all current work immediately.**
+
+---
+
+## Emergency Save Protocol
+
+Execute these in order — RIGHT NOW, before doing anything else:
+
+```
+STEP 1: Save all in-progress notes
+  → Any facts captured this session but not written to memory?
+  → Write them NOW to .agent/memory/log.md
+
+STEP 2: Write partial session log entry
+  → Even if session isn't over — write what you have
+  → Format: ## YYYY-MM-DD: [partial] - Context save
+  → Note: "Session continuing — partial save before context truncation"
+
+STEP 3: Save any unsaved user facts
+  → Any user preferences, patterns, or facts observed?
+  → Write to .agent/memory/user-profile.md NOW
+
+STEP 4: Save any entity notes in progress
+  → Any entities (people, concepts, projects, tools) being worked on?
+  → Create/update their `.agent/memory/[entity-name].md` files NOW
+
+STEP 5: Note current task state
+  → Write a brief "Where I am" note to memory/log.md
+  → What was being worked on?
+  → What's the next step when context resumes?
+```
+
+---
+
+## After Saving
+
+Once the above is complete:
+- Resume the interrupted work
+- The work can continue — context was preserved in markdown files
+- On the next session, the SessionStart hook will reload this context
+
+---
+
+## Why This Matters
+
+Context truncation means everything in the AI's working memory that isn't written to a file is **permanently lost**. The memory files ARE the long-term memory. Markdown in `.agent/memory/` survives. Working context does not.
+
+**When in doubt: write it to a file. It costs nothing. Losing it costs everything.**

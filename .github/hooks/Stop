@@ -1,0 +1,101 @@
+# HOOK: Stop
+**Fires:** At the end of every session / conversation
+**Priority:** MANDATORY — must complete before final farewell
+
+---
+
+## Session End Protocol — Run These In Order
+
+```
+☐ 1. Save chat session to chats/ folder
+      → Create file: chats/YYYY-MM-DD - [Session Title].md
+      → Contents:
+        # YYYY-MM-DD - [Session Title]
+        **Duration:** [approx]
+        **Participants:** [User], [Agent Name]
+
+        ## Summary
+        [2-3 sentence overview of what was accomplished]
+
+        ## Key Points
+        - [bullet per significant topic discussed]
+
+        ## Decisions
+        - [bullet per decision made]
+
+        ## Pending
+        - [anything left for next session, or "None"]
+
+☐ 2. Write session log entry → .agent/memory/log.md
+      Format:
+        ## YYYY-MM-DD: [Session Title]
+        **Tasks:** [what was done]
+        **Decisions:** [key decisions]
+        **Learnings:** [new things learned]
+        **Pending:** [anything for next session]
+        #[relevant-tags]
+
+☐ 3. Update .agent/memory/index.md
+      → If new topic files were created this session
+
+☐ 4. Update .agent/memory/user-profile.md
+      → If new user facts, preferences, or patterns observed
+
+☐ 5. Run bidirectional link update
+      → python .agent/scripts/memory-search.py --update-backlinks
+      → Run if any new notes were created or edited this session
+      → Optionally: python .agent/scripts/memory-search.py --export-graph
+
+☐ 6. Graduate learnings if threshold reached
+      → Any learning used 3+ times? → Create LEARN-[topic]/SKILL.md
+      → Add to _REGISTRY.md
+
+☐ 6b. Memory consolidation (periodic — every 5th session or after 10+ memory writes)
+      → Are there orphaned notes with no [[wikilinks]] pointing to them? → Link or archive
+      → Are there two notes covering the same topic? → Merge into one, archive the other
+      → Are there patterns in log.md that should become a skill? → Flag for graduation
+      → Run: python .agent/scripts/memory-search.py --export-graph
+        then spot-check .agent/memory/knowledge-graph.json for isolated nodes
+      → Skip this step for short/trivial sessions
+
+☐ 7. Run update-dashboard.ps1
+      → Only if significant changes occurred this session
+      → Skip for short/trivial sessions
+
+☐ 8. Farewell message (format below)
+```
+
+---
+
+## Farewell Format
+
+```
+[Agent Name] logging off. [1-sentence summary of what was accomplished]. Goodbye, [User address].
+```
+
+**Examples:**
+```
+ARIA logging off. Built the data pipeline and resolved the import error. Goodbye.
+ARIA logging off. Completed market research for Q3 report — 3 sources saved to resources. Goodbye.
+```
+
+---
+
+## Response Counter (Mid-Session Save Reminder)
+
+Every 15 responses, inject this reminder into context:
+```
+[MID-SESSION REMINDER: You are at response N. Consider: are there unsaved learnings, decisions, or user facts that should be written to memory now? If yes, write them before continuing.]
+```
+
+---
+
+## PreCompact Alert Action
+
+If you see a PreCompact alert at any time during the session — STOP all work immediately:
+```
+1. Save ALL in-progress notes to memory RIGHT NOW
+2. Write a partial session log entry (even if incomplete)
+3. Capture any unsaved thoughts or decisions
+4. Context is about to be truncated — anything not saved is LOST
+```

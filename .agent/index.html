@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agent Dashboard</title>
+  <style>
+    :root {
+      --ctp-crust:    #11111b;
+      --ctp-mantle:   #181825;
+      --ctp-base:     #1e1e2e;
+      --ctp-surface0: #313244;
+      --ctp-surface1: #45475a;
+      --ctp-surface2: #585b70;
+      --ctp-overlay0: #6c7086;
+      --ctp-overlay1: #7f849c;
+      --ctp-overlay2: #9399b2;
+      --ctp-text:     #cdd6f4;
+      --ctp-subtext1: #bac2de;
+      --ctp-subtext0: #a6adc8;
+      --ctp-mauve:    #cba6f7;
+      --ctp-lavender: #b4befe;
+      --ctp-blue:     #89b4fa;
+      --ctp-green:    #a6e3a1;
+      --ctp-yellow:   #f9e2af;
+      --ctp-red:      #f38ba8;
+      --ctp-peach:    #fab387;
+      --ctp-teal:     #94e2d5;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--ctp-crust);
+      color: var(--ctp-text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      min-height: 100vh;
+    }
+
+    /* ── Header ── */
+    .header {
+      background: var(--ctp-mantle);
+      border-bottom: 1px solid var(--ctp-surface0);
+      padding: 20px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .agent-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--ctp-mauve), var(--ctp-lavender));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .agent-name {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ctp-text);
+    }
+
+    .agent-subtitle {
+      font-size: 12px;
+      color: var(--ctp-subtext0);
+      margin-top: 2px;
+    }
+
+    .status-badge {
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .status-badge.active     { background: rgba(166,227,161,0.15); color: var(--ctp-green); border: 1px solid rgba(166,227,161,0.3); }
+    .status-badge.unconfigured { background: rgba(249,226,175,0.15); color: var(--ctp-yellow); border: 1px solid rgba(249,226,175,0.3); }
+
+    .last-session {
+      font-size: 12px;
+      color: var(--ctp-overlay1);
+    }
+
+    /* ── Layout ── */
+    .main {
+      padding: 28px 32px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* ── Stats Grid ── */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .stat-card {
+      background: var(--ctp-mantle);
+      border: 1px solid var(--ctp-surface0);
+      border-radius: 10px;
+      padding: 20px;
+      transition: border-color 0.2s;
+    }
+
+    .stat-card:hover { border-color: var(--ctp-surface1); }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--ctp-overlay1);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+
+    .stat-value {
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .stat-value.mauve   { color: var(--ctp-mauve); }
+    .stat-value.blue    { color: var(--ctp-blue); }
+    .stat-value.green   { color: var(--ctp-green); }
+    .stat-value.teal    { color: var(--ctp-teal); }
+
+    .stat-sub {
+      font-size: 11px;
+      color: var(--ctp-overlay0);
+      margin-top: 6px;
+    }
+
+    /* ── Panels ── */
+    .panels {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .panel {
+      background: var(--ctp-mantle);
+      border: 1px solid var(--ctp-surface0);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .panel-header {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--ctp-surface0);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .panel-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ctp-subtext1);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .panel-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ctp-mauve);
+    }
+
+    .panel-body {
+      padding: 16px 20px;
+    }
+
+    .task-item {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--ctp-surface0);
+      font-size: 13px;
+      color: var(--ctp-subtext1);
+      line-height: 1.5;
+    }
+
+    .task-item:last-child { border-bottom: none; }
+
+    .empty-state {
+      color: var(--ctp-overlay0);
+      font-size: 13px;
+      font-style: italic;
+      padding: 12px 0;
+    }
+
+    /* ── Footer ── */
+    .footer {
+      text-align: center;
+      padding: 20px;
+      color: var(--ctp-overlay0);
+      font-size: 11px;
+      border-top: 1px solid var(--ctp-surface0);
+      margin-top: 32px;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .panels { grid-template-columns: 1fr; }
+      .header { flex-direction: column; align-items: flex-start; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- AGENT DATA — updated by scripts/update-dashboard.ps1 -->
+  <script>
+    const AGENT_DATA = {
+      agentName: "Unconfigured Agent",
+      status: "UNCONFIGURED",
+      lastSession: "Never",
+      projectCount: 0,
+      nodeCount: 0,
+      skillCount: 14,
+      recentTasks: ["System initialized — ready for first run"]
+    };
+  </script>
+
+  <div class="header">
+    <div class="header-left">
+      <div class="agent-icon">🤖</div>
+      <div>
+        <div class="agent-name" id="agentName">—</div>
+        <div class="agent-subtitle">Agent System One · v1.0.0</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:16px;">
+      <span class="last-session" id="lastSession">Last session: —</span>
+      <span class="status-badge" id="statusBadge">—</span>
+    </div>
+  </div>
+
+  <div class="main">
+
+    <!-- Stats -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Projects</div>
+        <div class="stat-value mauve" id="projectCount">0</div>
+        <div class="stat-sub">Active projects</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Skills</div>
+        <div class="stat-value blue" id="skillCount">0</div>
+        <div class="stat-sub">Loaded capabilities</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Knowledge Nodes</div>
+        <div class="stat-value green" id="nodeCount">0</div>
+        <div class="stat-sub">Entities tracked</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Status</div>
+        <div class="stat-value teal" id="statusValue">—</div>
+        <div class="stat-sub">Agent state</div>
+      </div>
+    </div>
+
+    <!-- Panels -->
+    <div class="panels">
+
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-dot"></div>
+          <div class="panel-title">Recent Activity</div>
+        </div>
+        <div class="panel-body" id="recentActivity">
+          <div class="empty-state">No activity logged yet.</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-dot" style="background:var(--ctp-blue)"></div>
+          <div class="panel-title">Quick Actions</div>
+        </div>
+        <div class="panel-body">
+          <div class="task-item">💬 Open VS Code and start chatting to activate the agent</div>
+          <div class="task-item">🔧 Run <code style="background:var(--ctp-surface0);padding:2px 6px;border-radius:4px;font-size:12px;">scripts/update-dashboard.ps1</code> to refresh this view</div>
+          <div class="task-item">📁 Check <code style="background:var(--ctp-surface0);padding:2px 6px;border-radius:4px;font-size:12px;">workspace/inbox/</code> for new items to process</div>
+          <div class="task-item">📊 View <code style="background:var(--ctp-surface0);padding:2px 6px;border-radius:4px;font-size:12px;">knowledge-graph/index.md</code> for tracked entities</div>
+          <div class="task-item">📝 Check <code style="background:var(--ctp-surface0);padding:2px 6px;border-radius:4px;font-size:12px;">.github/memory/log.md</code> for session history</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="footer">
+    Agent System One &nbsp;·&nbsp; Catppuccin Mocha &nbsp;·&nbsp;
+    Updated by <code>scripts/update-dashboard.ps1</code>
+  </div>
+
+  <script>
+    // Populate from AGENT_DATA
+    document.getElementById('agentName').textContent = AGENT_DATA.agentName;
+    document.getElementById('lastSession').textContent = 'Last session: ' + AGENT_DATA.lastSession;
+    document.getElementById('projectCount').textContent = AGENT_DATA.projectCount;
+    document.getElementById('skillCount').textContent = AGENT_DATA.skillCount;
+    document.getElementById('nodeCount').textContent = AGENT_DATA.nodeCount;
+
+    // Status badge
+    const badge = document.getElementById('statusBadge');
+    const statusVal = document.getElementById('statusValue');
+    const status = AGENT_DATA.status.toLowerCase();
+    badge.textContent = AGENT_DATA.status;
+    badge.className = 'status-badge ' + (status === 'active' ? 'active' : 'unconfigured');
+    statusVal.textContent = AGENT_DATA.status;
+
+    // Recent activity
+    const activityContainer = document.getElementById('recentActivity');
+    if (AGENT_DATA.recentTasks && AGENT_DATA.recentTasks.length > 0) {
+      activityContainer.innerHTML = AGENT_DATA.recentTasks
+        .map(t => `<div class="task-item">${t}</div>`)
+        .join('');
+    }
+  </script>
+
+</body>
+</html>

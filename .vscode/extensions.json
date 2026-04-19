@@ -1,0 +1,35 @@
+{
+  "recommendations": [
+    // ── Theme & Icons ──────────────────────────────────────────────────────
+    "catppuccin.catppuccin-vsc",
+    "catppuccin.catppuccin-vsc-icons",
+
+    // ── Markdown Core ─────────────────────────────────────────────────────
+    "yzhang.markdown-all-in-one",
+    "shd101wyy.markdown-preview-enhanced",
+    "yzane.markdown-pdf",
+
+    // ── Markdown: Obsidian-style callouts & wikilinks ─────────────────────
+    "tendoualice.markdown-obsidian-callout",
+    "thomaskoppelaar.markdown-wiki-links-preview",
+    "kortina.vscode-markdown-notes",
+
+    // ── Git ───────────────────────────────────────────────────────────────
+    "eamodio.gitlens",
+    "donjayamanne.githistory",
+
+    // ── AI ────────────────────────────────────────────────────────────────
+    "github.copilot-chat",
+
+    // ── PowerShell ────────────────────────────────────────────────────────
+    "ms-vscode.powershell",
+
+    // ── File Viewers ─────────────────────────────────────────────────────
+    "grapecity.gc-excelviewer",
+    "mechatroner.rainbow-csv",
+    "tomoki1207.pdf",
+
+    // ── HTML Preview ─────────────────────────────────────────────────────
+    "kartik1233.html-preview-all-frameworks"
+  ]
+}

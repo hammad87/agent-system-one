@@ -1,0 +1,66 @@
+# HOOK: SessionStart
+**Fires:** Automatically at the start of every conversation
+**Priority:** MANDATORY — executes before agent generates any response
+
+---
+
+## MEMORY MANAGEMENT — MANDATORY REMINDER
+
+This is a SessionStart hook. The following protocol MUST execute before composing any reply.
+
+---
+
+## Mandatory Session Start Checklist
+
+```
+☐ 1. Open .agent/memory/user-profile.md
+      → STATUS: UNCONFIGURED? → Run FIRST RUN PROTOCOL immediately. Stop here.
+      → STATUS: ACTIVE?       → Continue.
+
+☐ 2. Read .github/identity.md
+      → Load agent name and purpose into context
+
+☐ 3. Read .agent/memory/log.md
+      → Read last 3 entries only
+      → What was the last session about?
+      → Anything left open or pending?
+
+☐ 4. Read .agent/memory/user-profile.md
+      → Reload user preferences and patterns
+      → Address the user correctly
+
+☐ 5. Reply with status (format below)
+```
+
+---
+
+## Status Reply Format
+
+```
+[Agent Name] online.
+[Pending: brief description — only if something is overdue or left open from last session]
+Ready.
+```
+
+If nothing pending: `[Agent Name] online. Ready.`
+
+Keep it SHORT. This is a status ping, not a report.
+
+---
+
+## WRONG (Never Do This)
+
+- ❌ Generate a response THEN load memory
+- ❌ Skip loading profile.md
+- ❌ Skip reading the log
+- ❌ Write a long greeting before checking status
+- ❌ Ask "how can I help you today?" without loading context first
+
+---
+
+## Days-Since-Last-Session
+
+Check the last entry date in `.agent/memory/log.md`. If >3 days since last session:
+Add to status reply: `(Last session: [N] days ago)`
+
+This helps the agent and user re-orient quickly.

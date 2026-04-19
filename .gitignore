@@ -1,0 +1,51 @@
+# Agent System One — .gitignore
+
+# Secrets & credentials (NEVER commit)
+*.key
+*.pem
+*.env
+.env.*
+secrets/
+credentials/
+
+# OS & editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+
+# Logs (rotated, not versioned)
+*.log
+logs/
+
+# Temp files
+temp/
+tmp/
+*.tmp
+
+# Node / Python (if tools installed locally)
+node_modules/
+__pycache__/
+*.pyc
+
+# Memory vector cache and auto-generated graph (rebuilt on demand)
+.github/memory/.vectors.json
+.github/memory/knowledge-graph.json
+*.pyc
+.venv/
+venv/
+
+# Chat backups (generated from VS Code's own storage — regenerated on demand)
+# .github/chats-json/ is also hidden from VS Code explorer via settings.json files.exclude
+.github/chats/
+.github/chats-json/
+
+# BUT keep these:
+# .vscode/settings.json → tracked (contains markdown styles + base config; first-run updates it)
+# .github/**            → agent instructions (source of truth)
+# scripts/**            → all scripts (versioned)
+# workspace/**          → all workspace content (versioned)
+# knowledge-graph/**    → versioned
+# dashboard/**          → versioned

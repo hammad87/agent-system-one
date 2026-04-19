@@ -1,0 +1,38 @@
+{
+    // ── Markdown Preview ──────────────────────────────────────────────────────
+    "markdown.styles": [
+        ".vscode/markdown-styles.css"
+    ],
+    "markdown-pdf.styles": [
+        ".vscode/markdown-styles.css"
+    ],
+    "markdown.preview.breaks": true,
+
+    // ── Markdown / WikiLinks ──────────────────────────────────────────────────
+    "markdown.extension.wikilink.enabled": true,
+    "vscodeMarkdownNotes.workspaceFilenameConvention": "uniqueFilenames",
+    "vscodeMarkdownNotes.slugifyCharacter": "-",
+    "vscodeMarkdownNotes.newNoteDirectory": "SAME_AS_ACTIVE_NOTE",
+    "vscodeMarkdownNotes.noteCompletionConvention": "noExtension",
+    "vscodeMarkdownNotes.allowPipedWikiLinks": true,
+
+    // ── Editor ────────────────────────────────────────────────────────────────
+    "editor.quickSuggestions": {
+        "comments": "on",
+        "strings": "on",
+        "other": "on"
+    },
+    "editor.scrollbar.vertical": "hidden",
+    "editor.scrollbar.horizontal": "hidden",
+
+    // ── Tasks (auto-commit + backup on open) ──────────────────────────────────
+    "task.allowAutomaticTasks": "on",
+
+    // ── File Explorer: Always hidden (agent-internal raw data) ────────────────
+    // NOTE: Dot-folder visibility is set by the first-run onboarding.
+    //       If you chose to hide dot-folders, the files.exclude block below
+    //       will have additional patterns added by the agent during setup.
+    "files.exclude": {
+        ".github/chats-json": true
+    }
+}
